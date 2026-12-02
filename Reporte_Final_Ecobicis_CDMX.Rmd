@@ -455,9 +455,9 @@ knitr::kable(
 )
 ```
 
-XGBoost reentrenado tiene el menor RMSE (2.421 contra 2.447 del promedio histórico, una mejora de 1.1 %), y el congelado queda prácticamente empatado con el histórico (0.2 %). La regresión lineal y la media de cuatro semanas son peores que el promedio histórico (4.4 % y 5.5 %). **La ventaja es modesta**: con una sola semana no se distingue bien del azar. Lo que da confianza es que XGBoost también gana en los siete meses de la validación mensual.
+XGBoost reentrenado tiene el menor RMSE (2.421 contra 2.447 del promedio histórico, una mejora de 1.1 %), y el congelado queda prácticamente empatado con el histórico (0.2 %). Reentrenar con las tres semanas del 1 al 20 de septiembre mejora 0.9 %: no hace falta reentrenar cada semana, pero ayuda. La regresión lineal y la media de cuatro semanas son peores que el promedio histórico (4.4 % y 5.5 %). **La ventaja es modesta**: con una sola semana no se distingue bien del azar. Lo que da confianza es que XGBoost también gana en los siete meses de la validación mensual.
 
-El sesgo de XGBoost es negativo (-0.22 salidas por estación y hora, 6.9 % de la demanda): en esa semana predice de menos.
+El sesgo de XGBoost es negativo (-0.22 salidas por estación y hora, 6.9 % de la demanda): en esa semana predice de menos, sobre todo en el pico de la mañana (6 a 9 h) y de la tarde a la noche (14 a 21 h); al mediodía casi no se equivoca.
 
 ```{r fig-ensayo-rmse, fig.cap="RMSE de cada modelo en la semana del 21 al 27 de septiembre."}
 fig("25_ultima_semana_rmse_ensayo_sep.png")
